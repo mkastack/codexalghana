@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Code2, Sparkles, Twitter, Linkedin, Github, Mail } from "lucide-react";
+import { Code2, Twitter, Linkedin, Github, Mail } from "lucide-react";
+import codexalLogo from "@/assets/codexal-logo.png";
 
 const footerLinks = {
   company: [
@@ -38,18 +39,22 @@ export const Footer = () => {
           <div className="lg:col-span-2">
             <motion.a
               href="#"
-              className="flex items-center gap-2 mb-6"
+              className="flex items-center gap-3 mb-6"
               whileHover={{ scale: 1.02 }}
             >
-              <div className="relative">
-                <Code2 className="w-8 h-8 text-primary" />
-                <Sparkles className="w-3 h-3 text-accent absolute -top-1 -right-1" />
+              <img
+                src={codexalLogo}
+                alt="Codexal Ghana Technology"
+                className="w-14 h-14 object-contain"
+              />
+              <div className="flex flex-col">
+                <span className="text-xl font-bold gradient-text">Codexal Ghana</span>
+                <span className="text-sm text-muted-foreground">Technology</span>
               </div>
-              <span className="text-xl font-bold gradient-text">NexaTech</span>
             </motion.a>
             <p className="text-muted-foreground mb-6 max-w-sm">
               Building the future of software, one line of code at a time.
-              We transform ambitious ideas into powerful digital solutions.
+              We are the dux of positive technology, transforming ambitious ideas into powerful digital solutions.
             </p>
             
             {/* Social Links */}
@@ -121,7 +126,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 NexaTech. All rights reserved.
+            © 2024 Codexal Ghana Technology. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-foreground transition-colors">

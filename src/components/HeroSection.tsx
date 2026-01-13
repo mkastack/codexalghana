@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Zap, Shield, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import codexalLogo from "@/assets/codexal-logo.png";
 
 export const HeroSection = () => {
   return (
@@ -41,6 +42,20 @@ export const HeroSection = () => {
 
       <div className="container mx-auto px-6 relative z-10 pt-20">
         <div className="max-w-5xl mx-auto text-center">
+          {/* Logo Animation */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 0.8, type: "spring" }}
+            className="mb-8"
+          >
+            <img
+              src={codexalLogo}
+              alt="Codexal Ghana Technology"
+              className="w-32 h-32 mx-auto object-contain"
+            />
+          </motion.div>
+
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -50,7 +65,7 @@ export const HeroSection = () => {
           >
             <Zap className="w-4 h-4 text-accent" />
             <span className="text-sm text-muted-foreground">
-              Transforming ideas into digital reality
+              We Are The Dux of Positive Technology
             </span>
           </motion.div>
 
