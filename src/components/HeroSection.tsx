@@ -1,0 +1,124 @@
+import { motion } from "framer-motion";
+import { ArrowRight, Zap, Shield, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export const HeroSection = () => {
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient-bg">
+      {/* Animated Orbs */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          className="orb w-96 h-96 -top-48 -left-48"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+          style={{ background: "radial-gradient(circle, hsl(217 91% 60%) 0%, transparent 70%)" }}
+        />
+        <motion.div
+          className="orb w-[500px] h-[500px] -bottom-48 -right-48"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+          style={{ background: "radial-gradient(circle, hsl(270 70% 60%) 0%, transparent 70%)" }}
+        />
+        <motion.div
+          className="orb w-72 h-72 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.3, 0.15],
+          }}
+          transition={{ duration: 12, repeat: Infinity }}
+          style={{ background: "radial-gradient(circle, hsl(185 80% 50%) 0%, transparent 70%)" }}
+        />
+      </div>
+
+      {/* Grid Pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
+
+      <div className="container mx-auto px-6 relative z-10 pt-20">
+        <div className="max-w-5xl mx-auto text-center">
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2 glass-card px-4 py-2 mb-8"
+          >
+            <Zap className="w-4 h-4 text-accent" />
+            <span className="text-sm text-muted-foreground">
+              Transforming ideas into digital reality
+            </span>
+          </motion.div>
+
+          {/* Main Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+          >
+            We Build{" "}
+            <span className="gradient-text">Software</span>
+            <br />
+            That Drives Growth
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+          >
+            From startups to enterprises, we craft cutting-edge web apps, mobile
+            solutions, and AI systems that scale with your ambition.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <Button variant="hero" size="xl" className="group">
+              Build With Us
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+            <Button variant="heroOutline" size="xl">
+              View Our Work
+            </Button>
+          </motion.div>
+
+          {/* Trust Indicators */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+            className="mt-16 flex flex-wrap justify-center gap-8 text-muted-foreground"
+          >
+            <div className="flex items-center gap-2">
+              <Shield className="w-5 h-5 text-primary" />
+              <span className="text-sm">Enterprise Security</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-secondary" />
+              <span className="text-sm">Global Delivery</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-accent" />
+              <span className="text-sm">Fast Turnaround</span>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+    </section>
+  );
+};
