@@ -1,33 +1,34 @@
 import { motion } from "framer-motion";
-import { Code2, Twitter, Linkedin, Github, Mail } from "lucide-react";
+import { Linkedin, Github, Mail } from "lucide-react";
 import codexalLogo from "@/assets/codexal-logo.png";
+import { SOCIAL_LINKS, COMPANY } from "@/lib/constants";
 
 const footerLinks = {
   company: [
-    { name: "About", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Blog", href: "#" },
-    { name: "Press", href: "#" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Projects", href: "/projects" },
+    { name: "Contact", href: "/contact" },
   ],
   services: [
-    { name: "Web Development", href: "#services" },
-    { name: "Mobile Apps", href: "#services" },
-    { name: "AI Solutions", href: "#services" },
-    { name: "Cloud Services", href: "#services" },
+    { name: "Web Development", href: "/services" },
+    { name: "Mobile Apps", href: "/services" },
+    { name: "AI Solutions", href: "/services" },
+    { name: "Cloud Services", href: "/services" },
   ],
   resources: [
-    { name: "Documentation", href: "#" },
-    { name: "Case Studies", href: "#" },
-    { name: "FAQ", href: "#" },
-    { name: "Support", href: "#" },
+    { name: "GitHub", href: SOCIAL_LINKS.github },
+    { name: "LinkedIn", href: SOCIAL_LINKS.linkedin },
+    { name: "X (Twitter)", href: SOCIAL_LINKS.twitter },
+    { name: "Email Us", href: SOCIAL_LINKS.email },
   ],
 };
 
 const socialLinks = [
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Mail, href: "#", label: "Email" },
+  { icon: Linkedin, href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
+  { icon: Github, href: SOCIAL_LINKS.github, label: "GitHub" },
+  { icon: () => <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>, label: "X" },
+  { icon: Mail, href: SOCIAL_LINKS.email, label: "Email" },
 ];
 
 export const Footer = () => {
@@ -59,17 +60,22 @@ export const Footer = () => {
             
             {/* Social Links */}
             <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  className="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-5 h-5" />
-                </motion.a>
-              ))}
+              {socialLinks.map((social) => {
+                const IconComp = social.icon;
+                return (
+                  <motion.a
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    className="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+                    aria-label={social.label}
+                  >
+                    <IconComp />
+                  </motion.a>
+                );
+              })}
             </div>
           </div>
 
