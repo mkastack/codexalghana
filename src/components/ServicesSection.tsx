@@ -15,36 +15,42 @@ const services = [
     title: "Web Development",
     description: "Scalable web applications built with React, Next.js, and modern frameworks for optimal performance.",
     gradient: "from-primary to-blue-400",
+    slug: "web-development",
   },
   {
     icon: Smartphone,
     title: "Mobile Apps",
     description: "Native and cross-platform mobile solutions using Flutter and React Native for iOS and Android.",
     gradient: "from-secondary to-purple-400",
+    slug: "mobile-apps",
   },
   {
     icon: Brain,
     title: "AI & Automation",
     description: "Intelligent systems powered by machine learning, NLP, and custom AI models for business automation.",
     gradient: "from-accent to-cyan-400",
+    slug: "ai-automation",
   },
   {
     icon: Palette,
     title: "UI/UX Design",
     description: "User-centered design that combines aesthetics with functionality for exceptional experiences.",
     gradient: "from-pink-500 to-rose-400",
+    slug: "ui-ux-design",
   },
   {
     icon: Cloud,
     title: "Cloud & DevOps",
     description: "Cloud infrastructure on AWS, GCP, and Azure with CI/CD pipelines for seamless deployment.",
     gradient: "from-orange-500 to-amber-400",
+    slug: "cloud-devops",
   },
   {
     icon: Code2,
     title: "SaaS Development",
     description: "End-to-end SaaS platform development with subscription management and scalable architecture.",
     gradient: "from-green-500 to-emerald-400",
+    slug: "saas-development",
   },
 ];
 
@@ -74,7 +80,7 @@ export const ServicesSection = () => {
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Link to="/services" key={service.title}>
+            <Link to={`/services/${service.slug}`} key={service.title}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
