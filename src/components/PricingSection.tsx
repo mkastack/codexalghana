@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, X, Sparkles, Zap, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
+import { PaymentModal } from "@/components/PaymentModal";
+import { useNavigate } from "react-router-dom";
 const pricingTiers = [
   {
     name: "Startup",
@@ -87,7 +88,24 @@ const comparisonFeatures = [
 ];
 
 export const PricingSection = () => {
-  const [isAnnual, setIsAnnual] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<{
+    name: string;
+    price: string;
+    currency: string;
+  } | null>(null);
+  const navigate = useNavigate();
+
+  const handleGetStarted = (tier: typeof pricingTiers[0]) => {
+    if (tier.name === "Enterprise") {
+      navigate("/contact");
+      return;
+    }
+    setSelectedPlan({
+      name: tier.name,
+      price: tier.price,
+      currency: tier.currency,
+    });
+  };
 
   return (
     <section id="pricing" className="py-24 relative overflow-hidden">
@@ -211,7 +229,12 @@ export const PricingSection = () => {
                   </ul>
 
                   {/* CTA Button */}
-                  <Button variant={tier.buttonVariant} size="lg" className="w-full">
+                  <Button 
+                    variant={tier.buttonVariant} 
+                    size="lg" 
+                    className="w-full"
+                    onClick={() => handleGetStarted(tier)}
+                  >
                     {tier.name === "Enterprise" ? "Contact Sales" : "Get Started"}
                   </Button>
                 </div>
@@ -277,6 +300,13 @@ export const PricingSection = () => {
           </Button>
         </motion.div>
       </div>
+
+      {/* Payment Modal */}
+      <PaymentModal
+        isOpen={!!selectedPlan}
+        onClose={() => setSelectedPlan(null)}
+        plan={selectedPlan || { name: "", price: "", currency: "" }}
+      />
     </section>
   );
 };
