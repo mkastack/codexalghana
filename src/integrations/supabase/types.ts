@@ -173,6 +173,54 @@ export type Database = {
         }
         Relationships: []
       }
+      transactions: {
+        Row: {
+          amount: number
+          channel: string | null
+          created_at: string
+          currency: string
+          email: string
+          id: string
+          metadata: Json | null
+          paid_at: string | null
+          paystack_transaction_id: string | null
+          plan: string
+          reference: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          channel?: string | null
+          created_at?: string
+          currency?: string
+          email: string
+          id?: string
+          metadata?: Json | null
+          paid_at?: string | null
+          paystack_transaction_id?: string | null
+          plan: string
+          reference: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          channel?: string | null
+          created_at?: string
+          currency?: string
+          email?: string
+          id?: string
+          metadata?: Json | null
+          paid_at?: string | null
+          paystack_transaction_id?: string | null
+          plan?: string
+          reference?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

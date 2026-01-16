@@ -42,14 +42,14 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50"
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
           />
 
           {/* Modal */}
@@ -57,7 +57,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md"
+            className="relative z-10 w-full max-w-md mx-4"
           >
             <div className="glass-card p-6 m-4">
               {/* Header */}
@@ -134,7 +134,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
               </form>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );
