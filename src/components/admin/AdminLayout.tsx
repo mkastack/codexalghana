@@ -8,6 +8,7 @@ import {
   FolderKanban, 
   Settings as SettingsIcon, 
   MessageSquare,
+  CreditCard,
   LogOut,
   Menu,
   X,
@@ -24,6 +25,7 @@ const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Projects", href: "/admin/projects", icon: FolderKanban },
   { name: "Messages", href: "/admin/messages", icon: MessageSquare },
+  { name: "Transactions", href: "/admin/transactions", icon: CreditCard },
   { name: "Settings", href: "/admin/settings", icon: SettingsIcon },
 ];
 
