@@ -96,7 +96,7 @@ async function sendPaymentConfirmationEmail(
 
   try {
     const response = await resend.emails.send({
-      from: 'Codexal Ghana Technology <onboarding@resend.dev>',
+      from: 'Codexal Ghana Technology <codexalghana@gmail.com>',
       to: [email],
       subject: `Payment Confirmed - ${planName} Plan`,
       html: emailHtml,
