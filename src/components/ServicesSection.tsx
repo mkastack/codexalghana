@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { TiltCard } from "@/components/TiltCard";
 import { 
   Globe,
   Smartphone, 
@@ -86,38 +87,33 @@ export const ServicesSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="group cursor-pointer"
+                className="group cursor-pointer h-full"
               >
-                <div className="glass-card p-8 h-full relative overflow-hidden">
-                  {/* Gradient Glow on Hover */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
-                  
-                  {/* Icon */}
-                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${service.gradient} mb-6`}>
-                    <service.icon className="w-6 h-6 text-foreground" />
-                  </div>
+                <TiltCard className="h-full">
+                  <div className="glass-card p-8 h-full relative overflow-hidden">
+                    {/* Gradient Glow on Hover */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
+                    
+                    {/* Icon */}
+                    <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${service.gradient} mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                      <service.icon className="w-6 h-6 text-foreground" />
+                    </div>
 
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
+                    {/* Content */}
+                    <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {service.description}
+                    </p>
 
-                  {/* Hover Arrow */}
-                  <div className="mt-6 flex items-center text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-sm font-medium">Learn more</span>
-                    <motion.span
-                      className="ml-2"
-                      initial={{ x: 0 }}
-                      whileHover={{ x: 5 }}
-                    >
-                      →
-                    </motion.span>
+                    {/* Hover Arrow */}
+                    <div className="mt-6 flex items-center text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-sm font-medium">Learn more</span>
+                      <span className="ml-2">→</span>
+                    </div>
                   </div>
-                </div>
+                </TiltCard>
               </motion.div>
             </Link>
           ))}
