@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Marquee } from "@/components/Marquee";
 
 const technologies = [
   { name: "React", category: "Frontend" },
@@ -41,6 +42,20 @@ export const TechStackSection = () => {
           </p>
         </motion.div>
 
+        {/* Scrolling Marquee */}
+        <div className="space-y-6 mb-16">
+          <Marquee
+            items={technologies.slice(0, 6).map((t) => ({ name: t.name }))}
+            direction="left"
+            speed={25}
+          />
+          <Marquee
+            items={technologies.slice(6).map((t) => ({ name: t.name }))}
+            direction="right"
+            speed={30}
+          />
+        </div>
+
         {/* Tech Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {technologies.map((tech, index) => (
@@ -57,13 +72,11 @@ export const TechStackSection = () => {
               }}
               className="glass-card p-6 text-center cursor-default group"
             >
-              {/* Tech Icon Placeholder */}
               <div className="w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-all">
                 <span className="text-lg font-bold gradient-text">
                   {tech.name.slice(0, 2)}
                 </span>
               </div>
-              
               <h4 className="font-medium text-sm group-hover:text-primary transition-colors">
                 {tech.name}
               </h4>
