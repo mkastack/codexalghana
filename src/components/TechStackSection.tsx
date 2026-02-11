@@ -56,37 +56,6 @@ export const TechStackSection = () => {
           />
         </div>
 
-        {/* Tech Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {technologies.map((tech, index) => (
-            <motion.div
-              key={tech.name}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ 
-                scale: 1.05, 
-                y: -5,
-                boxShadow: "0 20px 40px -15px hsl(var(--primary) / 0.3)"
-              }}
-              className="glass-card p-6 text-center cursor-default group"
-            >
-              <div className="w-12 h-12 mx-auto mb-3 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-all">
-                <span className="text-lg font-bold gradient-text">
-                  {tech.name.slice(0, 2)}
-                </span>
-              </div>
-              <h4 className="font-medium text-sm group-hover:text-primary transition-colors">
-                {tech.name}
-              </h4>
-              <span className="text-xs text-muted-foreground">
-                {tech.category}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
