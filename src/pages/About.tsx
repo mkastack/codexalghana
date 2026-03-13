@@ -135,7 +135,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="glass-card p-12 rounded-3xl max-w-3xl mx-auto"
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>
               Connect With Us on LinkedIn
             </h2>
             <p className="text-muted-foreground mb-8">
