@@ -56,7 +56,7 @@ const About = () => {
               <div className="w-16 h-16 rounded-xl bg-primary/20 flex items-center justify-center mb-6">
                 <Target className="w-8 h-8 text-primary" />
               </div>
-              <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
+              <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>Our Mission</h2>
               <p className="text-muted-foreground leading-relaxed">
                 To deliver innovative technology solutions that drive business growth and 
                 digital transformation across Africa and beyond. We empower organizations 
