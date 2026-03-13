@@ -74,7 +74,7 @@ const About = () => {
               <div className="w-16 h-16 rounded-xl bg-secondary/20 flex items-center justify-center mb-6">
                 <Eye className="w-8 h-8 text-secondary" />
               </div>
-              <h2 className="text-2xl font-bold mb-4">Our Vision</h2>
+              <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>Our Vision</h2>
               <p className="text-muted-foreground leading-relaxed">
                 To become Africa's leading software development company, recognized for 
                 excellence, innovation, and impact. We envision a future where African 
