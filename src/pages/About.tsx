@@ -29,7 +29,7 @@ const About = () => {
             <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
               About Codexal Ghana
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: "'Syne', sans-serif" }}>
               <span className="gradient-text">Building Africa's</span>
               <br />
               Digital Future
