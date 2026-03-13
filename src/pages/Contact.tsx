@@ -417,7 +417,7 @@ const Contact = () => {
             viewport={{ once: true }}
             className="text-center mb-10"
           >
-            <h2 className="text-3xl font-bold mb-3">
+            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Syne', sans-serif" }}>
               Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
             <p className="text-muted-foreground">Quick answers to common questions.</p>
