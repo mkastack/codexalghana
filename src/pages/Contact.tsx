@@ -111,7 +111,7 @@ const Contact = () => {
             <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
               Contact Us
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: "'Syne', sans-serif" }}>
               Let's <span className="gradient-text">Build</span> Together
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
@@ -417,7 +417,7 @@ const Contact = () => {
             viewport={{ once: true }}
             className="text-center mb-10"
           >
-            <h2 className="text-3xl font-bold mb-3">
+            <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Syne', sans-serif" }}>
               Frequently Asked <span className="gradient-text">Questions</span>
             </h2>
             <p className="text-muted-foreground">Quick answers to common questions.</p>

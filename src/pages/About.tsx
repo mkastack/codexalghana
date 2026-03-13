@@ -29,7 +29,7 @@ const About = () => {
             <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
               About Codexal Ghana
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: "'Syne', sans-serif" }}>
               <span className="gradient-text">Building Africa's</span>
               <br />
               Digital Future
@@ -56,7 +56,7 @@ const About = () => {
               <div className="w-16 h-16 rounded-xl bg-primary/20 flex items-center justify-center mb-6">
                 <Target className="w-8 h-8 text-primary" />
               </div>
-              <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
+              <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>Our Mission</h2>
               <p className="text-muted-foreground leading-relaxed">
                 To deliver innovative technology solutions that drive business growth and 
                 digital transformation across Africa and beyond. We empower organizations 
@@ -74,7 +74,7 @@ const About = () => {
               <div className="w-16 h-16 rounded-xl bg-secondary/20 flex items-center justify-center mb-6">
                 <Eye className="w-8 h-8 text-secondary" />
               </div>
-              <h2 className="text-2xl font-bold mb-4">Our Vision</h2>
+              <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>Our Vision</h2>
               <p className="text-muted-foreground leading-relaxed">
                 To become Africa's leading software development company, recognized for 
                 excellence, innovation, and impact. We envision a future where African 
@@ -95,7 +95,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>
               Our <span className="gradient-text">Core Values</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -135,7 +135,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="glass-card p-12 rounded-3xl max-w-3xl mx-auto"
           >
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>
               Connect With Us on LinkedIn
             </h2>
             <p className="text-muted-foreground mb-8">
