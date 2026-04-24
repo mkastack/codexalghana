@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { ExternalLink, Github, Code2 } from "lucide-react";
+import { ExternalLink, Github, Code2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Projects = () => {
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
+  const [selectedTech, setSelectedTech] = useState<string>("all");
+
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
@@ -20,6 +24,29 @@ const Projects = () => {
       return data;
     },
   });
+
+  const industries = useMemo(() => {
+    const set = new Set<string>();
+    projects?.forEach((p) => p.industry && set.add(p.industry));
+    return Array.from(set).sort();
+  }, [projects]);
+
+  const techStack = useMemo(() => {
+    const set = new Set<string>();
+    projects?.forEach((p) => p.technologies?.forEach((t: string) => set.add(t)));
+    return Array.from(set).sort();
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    return projects?.filter((p) => {
+      const industryMatch = selectedIndustry === "all" || p.industry === selectedIndustry;
+      const techMatch =
+        selectedTech === "all" || (p.technologies && p.technologies.includes(selectedTech));
+      return industryMatch && techMatch;
+    });
+  }, [projects, selectedIndustry, selectedTech]);
+
+  const hasActiveFilters = selectedIndustry !== "all" || selectedTech !== "all";
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
