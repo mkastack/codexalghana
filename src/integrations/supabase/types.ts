@@ -81,6 +81,7 @@ export type Database = {
           industry: string | null
           is_visible: boolean | null
           live_url: string | null
+          sort_order: number
           status: string | null
           technologies: string[] | null
           title: string
@@ -95,6 +96,7 @@ export type Database = {
           industry?: string | null
           is_visible?: boolean | null
           live_url?: string | null
+          sort_order?: number
           status?: string | null
           technologies?: string[] | null
           title: string
@@ -109,6 +111,7 @@ export type Database = {
           industry?: string | null
           is_visible?: boolean | null
           live_url?: string | null
+          sort_order?: number
           status?: string | null
           technologies?: string[] | null
           title?: string

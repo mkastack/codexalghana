@@ -5,8 +5,24 @@ import { GlobeAnimation } from "@/components/GlobeAnimation";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { TypingEffect } from "@/components/TypingEffect";
 import codexalLogo from "@/assets/codexal-logo.png";
+import { useBranding } from "@/hooks/useBranding";
 
 export const HeroSection = () => {
+  const branding = useBranding();
+  const hero = branding.hero ?? {};
+  const logoSrc = branding.logoUrl || codexalLogo;
+  const typingWords =
+    hero.typingWords && hero.typingWords.length > 0
+      ? hero.typingWords
+      : ["Software", "Solutions", "Platforms", "Experiences"];
+  const headlinePrefix = hero.headlinePrefix ?? "We Build ";
+  const headlineSuffix = hero.headlineSuffix ?? "That Drives Growth";
+  const badgeText = hero.badge ?? "We Are The Dux of Positive Technology";
+  const subtitle =
+    hero.subtitle ??
+    "From startups to enterprises, we craft cutting-edge web apps, mobile solutions, and AI systems that scale with your ambition.";
+  const primaryCta = hero.primaryCta ?? "Build With Us";
+  const secondaryCta = hero.secondaryCta ?? "View Our Work";
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient-bg">
       <ParticleBackground />
@@ -42,7 +58,7 @@ export const HeroSection = () => {
               className="mb-6 sm:mb-8"
             >
               <img
-                src={codexalLogo}
+                src={logoSrc}
                 alt="Codexal Ghana Technology"
                 className="w-20 h-20 sm:w-24 sm:h-24 mx-auto lg:mx-0 object-contain"
               />
@@ -57,7 +73,7 @@ export const HeroSection = () => {
             >
               <Zap className="w-4 h-4 text-accent" />
               <span className="text-xs sm:text-sm text-muted-foreground">
-                We Are The Dux of Positive Technology
+                {badgeText}
               </span>
             </motion.div>
 
@@ -69,13 +85,13 @@ export const HeroSection = () => {
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.1] mb-4 sm:mb-6"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
-              We Build{" "}
+              {headlinePrefix}
               <TypingEffect
-                words={["Software", "Solutions", "Platforms", "Experiences"]}
+                words={typingWords}
                 className="gradient-text"
               />
               <br />
-              <span className="text-foreground">That Drives Growth</span>
+              <span className="text-foreground">{headlineSuffix}</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -86,8 +102,7 @@ export const HeroSection = () => {
               className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             >
-              From startups to enterprises, we craft cutting-edge web apps, mobile
-              solutions, and AI systems that scale with your ambition.
+              {subtitle}
             </motion.p>
 
             {/* CTA Buttons */}
@@ -98,11 +113,11 @@ export const HeroSection = () => {
               className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start items-center"
             >
               <Button variant="hero" size="xl" className="group w-full sm:w-auto">
-                Build With Us
+                {primaryCta}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
               <Button variant="heroOutline" size="xl" className="w-full sm:w-auto">
-                View Our Work
+                {secondaryCta}
               </Button>
             </motion.div>
 

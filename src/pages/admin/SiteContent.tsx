@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Save, Trash2 } from "lucide-react";
+import { BrandingPanel } from "@/components/admin/BrandingPanel";
 
 interface SiteContentRow {
   id: string;
@@ -95,6 +96,8 @@ const AdminSiteContent = () => {
         <p className="text-muted-foreground">
           Edit dynamic content sections used across the website. Each section stores JSON values.
         </p>
+
+        <BrandingPanel />
 
         <Card className="glass-card">
           <CardHeader>

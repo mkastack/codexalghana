@@ -2,8 +2,9 @@ import { motion } from "framer-motion";
 import { Linkedin, Github, Mail } from "lucide-react";
 import codexalLogo from "@/assets/codexal-logo.png";
 import { SOCIAL_LINKS, COMPANY } from "@/lib/constants";
+import { useBranding } from "@/hooks/useBranding";
 
-const footerLinks = {
+const defaultFooterLinks = {
   company: [
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
@@ -38,6 +39,28 @@ const socialLinks = [
 ];
 
 export const Footer = () => {
+  const branding = useBranding();
+  const logoSrc = branding.logoUrl || codexalLogo;
+  const brandName = branding.brandName || "Codexal Ghana";
+  const brandSubtitle = branding.brandSubtitle || "Technology";
+  const tagline =
+    branding.footer?.tagline ||
+    "Building the future of software, one line of code at a time. We are the dux of positive technology, transforming ambitious ideas into powerful digital solutions.";
+  const copyright =
+    branding.footer?.copyright ||
+    `© ${new Date().getFullYear()} Codexal Ghana Technology. All rights reserved.`;
+  const mapLinks = (l?: { label: string; href: string }[]) =>
+    l && l.length > 0 ? l.map((x) => ({ name: x.label, href: x.href })) : undefined;
+  const company = mapLinks(branding.footer?.company) || defaultFooterLinks.company;
+  const services = mapLinks(branding.footer?.services) || defaultFooterLinks.services;
+  const resources = mapLinks(branding.footer?.resources) || defaultFooterLinks.resources;
+  const legal = branding.footer?.legal && branding.footer.legal.length > 0
+    ? branding.footer.legal
+    : [
+        { label: "Privacy Policy", href: "#" },
+        { label: "Terms of Service", href: "#" },
+        { label: "Cookie Policy", href: "#" },
+      ];
   return (
     <footer className="border-t border-border bg-card/50">
       <div className="container mx-auto px-6 py-16">
@@ -50,19 +73,16 @@ export const Footer = () => {
               whileHover={{ scale: 1.02 }}
             >
               <img
-                src={codexalLogo}
+                src={logoSrc}
                 alt="Codexal Ghana Technology"
                 className="w-14 h-14 object-contain"
               />
               <div className="flex flex-col">
-                <span className="text-xl font-bold gradient-text">Codexal Ghana</span>
-                <span className="text-sm text-muted-foreground">Technology</span>
+                <span className="text-xl font-bold gradient-text">{brandName}</span>
+                <span className="text-sm text-muted-foreground">{brandSubtitle}</span>
               </div>
             </motion.a>
-            <p className="text-muted-foreground mb-6 max-w-sm">
-              Building the future of software, one line of code at a time.
-              We are the dux of positive technology, transforming ambitious ideas into powerful digital solutions.
-            </p>
+            <p className="text-muted-foreground mb-6 max-w-sm">{tagline}</p>
             
             {/* Social Links */}
             <div className="flex gap-4">
@@ -89,7 +109,7 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
+              {company.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
@@ -105,7 +125,7 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Services</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {services.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
@@ -121,7 +141,7 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Resources</h4>
             <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
+              {resources.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
@@ -137,19 +157,13 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © 2024 Codexal Ghana Technology. All rights reserved.
-          </p>
+          <p className="text-sm text-muted-foreground">{copyright}</p>
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-foreground transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-foreground transition-colors">
-              Terms of Service
-            </a>
-            <a href="#" className="hover:text-foreground transition-colors">
-              Cookie Policy
-            </a>
+            {legal.map((l) => (
+              <a key={l.label} href={l.href} className="hover:text-foreground transition-colors">
+                {l.label}
+              </a>
+            ))}
             <a
               href="/admin/login"
               className="hover:text-primary transition-colors opacity-60 hover:opacity-100"

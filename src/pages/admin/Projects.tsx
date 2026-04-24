@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminLayout } from "@/components/admin/AdminLayout";
@@ -14,7 +14,24 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Github } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Github, GripVertical } from "lucide-react";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  rectSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 interface Project {
   id: string;
@@ -27,6 +44,7 @@ interface Project {
   live_url: string | null;
   image_url: string | null;
   is_visible: boolean | null;
+  sort_order: number | null;
 }
 
 const defaultProject = {
@@ -41,10 +59,124 @@ const defaultProject = {
   is_visible: false,
 };
 
+interface SortableProjectCardProps {
+  project: Project;
+  onEdit: (p: Project) => void;
+  onDelete: (id: string) => void;
+  onToggleVisibility: (p: Project) => void;
+}
+
+const SortableProjectCard = ({ project, onEdit, onDelete, onToggleVisibility }: SortableProjectCardProps) => {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: project.id,
+  });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+    zIndex: isDragging ? 50 : "auto" as const,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      <Card className="glass-card">
+        <CardHeader className="flex flex-row items-start justify-between gap-2">
+          <button
+            type="button"
+            className="mt-1 cursor-grab active:cursor-grabbing touch-none text-muted-foreground hover:text-foreground"
+            aria-label="Drag to reorder"
+            {...attributes}
+            {...listeners}
+          >
+            <GripVertical className="w-5 h-5" />
+          </button>
+          <div className="flex-1 min-w-0">
+            <CardTitle className="flex items-center gap-2">
+              <span className="truncate">{project.title}</span>
+              {project.is_visible ? (
+                <Eye className="w-4 h-4 text-green-500 shrink-0" />
+              ) : (
+                <EyeOff className="w-4 h-4 text-muted-foreground shrink-0" />
+              )}
+            </CardTitle>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {project.industry && (
+                <span className="text-xs px-2 py-1 rounded-full bg-primary/20 text-primary">
+                  {project.industry}
+                </span>
+              )}
+              {project.status && (
+                <span className="text-xs px-2 py-1 rounded-full bg-secondary/20 text-secondary">
+                  {project.status}
+                </span>
+              )}
+              <span className="text-xs px-2 py-1 rounded-full bg-muted text-muted-foreground">
+                #{project.sort_order ?? "—"}
+              </span>
+            </div>
+          </div>
+          <div className="flex gap-1 shrink-0">
+            <Button variant="ghost" size="icon" onClick={() => onToggleVisibility(project)}>
+              {project.is_visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </Button>
+            <Button variant="ghost" size="icon" onClick={() => onEdit(project)}>
+              <Pencil className="w-4 h-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => onDelete(project.id)}
+              className="text-destructive hover:text-destructive"
+            >
+              <Trash2 className="w-4 h-4" />
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground line-clamp-2 mb-4">{project.description}</p>
+          {project.technologies && project.technologies.length > 0 && (
+            <div className="flex flex-wrap gap-1 mb-4">
+              {project.technologies.slice(0, 4).map((tech, i) => (
+                <span key={i} className="text-xs px-2 py-1 rounded bg-muted">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="flex gap-2">
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            )}
+            {project.live_url && (
+              <a
+                href={project.live_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
 const AdminProjects = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [formData, setFormData] = useState(defaultProject);
+  const [items, setItems] = useState<Project[]>([]);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -54,18 +186,60 @@ const AdminProjects = () => {
       const { data, error } = await supabase
         .from("projects")
         .select("*")
+        .order("sort_order", { ascending: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data as Project[];
     },
   });
 
+  useEffect(() => {
+    if (projects) setItems(projects);
+  }, [projects]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
+
+  const reorderMutation = useMutation({
+    mutationFn: async (ordered: Project[]) => {
+      // Persist new sort_order values
+      const updates = ordered.map((p, idx) =>
+        supabase.from("projects").update({ sort_order: idx + 1 }).eq("id", p.id)
+      );
+      const results = await Promise.all(updates);
+      const firstError = results.find((r) => r.error)?.error;
+      if (firstError) throw firstError;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast({ title: "Order updated" });
+    },
+    onError: (e: Error) => toast({ title: "Error", description: e.message, variant: "destructive" }),
+  });
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = items.findIndex((p) => p.id === active.id);
+    const newIndex = items.findIndex((p) => p.id === over.id);
+    if (oldIndex === -1 || newIndex === -1) return;
+    const next = arrayMove(items, oldIndex, newIndex).map((p, idx) => ({ ...p, sort_order: idx + 1 }));
+    setItems(next);
+    reorderMutation.mutate(next);
+  };
+
+  const buildPayload = (data: typeof formData) => ({
+    ...data,
+    technologies: data.technologies.split(",").map((t) => t.trim()).filter(Boolean),
+  });
+
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      const { error } = await supabase.from("projects").insert([{
-        ...data,
-        technologies: data.technologies.split(",").map(t => t.trim()).filter(Boolean),
-      }]);
+      const nextOrder = (items[items.length - 1]?.sort_order ?? items.length) + 1;
+      const { error } = await supabase.from("projects").insert([{ ...buildPayload(data), sort_order: nextOrder }]);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -74,17 +248,12 @@ const AdminProjects = () => {
       setIsOpen(false);
       setFormData(defaultProject);
     },
-    onError: (error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
-    },
+    onError: (error) => toast({ title: "Error", description: error.message, variant: "destructive" }),
   });
 
   const updateMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: typeof formData }) => {
-      const { error } = await supabase.from("projects").update({
-        ...data,
-        technologies: data.technologies.split(",").map(t => t.trim()).filter(Boolean),
-      }).eq("id", id);
+      const { error } = await supabase.from("projects").update(buildPayload(data)).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -94,9 +263,7 @@ const AdminProjects = () => {
       setEditingProject(null);
       setFormData(defaultProject);
     },
-    onError: (error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
-    },
+    onError: (error) => toast({ title: "Error", description: error.message, variant: "destructive" }),
   });
 
   const deleteMutation = useMutation({
@@ -108,9 +275,7 @@ const AdminProjects = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
       toast({ title: "Project deleted successfully" });
     },
-    onError: (error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
-    },
+    onError: (error) => toast({ title: "Error", description: error.message, variant: "destructive" }),
   });
 
   const toggleVisibility = useMutation({
@@ -118,9 +283,7 @@ const AdminProjects = () => {
       const { error } = await supabase.from("projects").update({ is_visible }).eq("id", id);
       if (error) throw error;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-projects"] }),
   });
 
   const handleEdit = (project: Project) => {
@@ -141,25 +304,30 @@ const AdminProjects = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (editingProject) {
-      updateMutation.mutate({ id: editingProject.id, data: formData });
-    } else {
-      createMutation.mutate(formData);
-    }
+    if (editingProject) updateMutation.mutate({ id: editingProject.id, data: formData });
+    else createMutation.mutate(formData);
   };
 
   return (
     <AdminLayout title="Projects">
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <p className="text-muted-foreground">Manage your portfolio projects</p>
-          <Dialog open={isOpen} onOpenChange={(open) => {
-            setIsOpen(open);
-            if (!open) {
-              setEditingProject(null);
-              setFormData(defaultProject);
-            }
-          }}>
+        <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
+          <div>
+            <p className="text-muted-foreground">Manage your portfolio projects</p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Drag the <GripVertical className="inline w-3 h-3" /> handle to reorder. The order shown here is the order visitors see.
+            </p>
+          </div>
+          <Dialog
+            open={isOpen}
+            onOpenChange={(open) => {
+              setIsOpen(open);
+              if (!open) {
+                setEditingProject(null);
+                setFormData(defaultProject);
+              }
+            }}
+          >
             <DialogTrigger asChild>
               <Button variant="hero">
                 <Plus className="w-4 h-4 mr-2" /> Add Project
@@ -167,9 +335,7 @@ const AdminProjects = () => {
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>
-                  {editingProject ? "Edit Project" : "Add New Project"}
-                </DialogTitle>
+                <DialogTitle>{editingProject ? "Edit Project" : "Add New Project"}</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
@@ -278,83 +444,24 @@ const AdminProjects = () => {
               </Card>
             ))}
           </div>
-        ) : projects && projects.length > 0 ? (
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project) => (
-              <Card key={project.id} className="glass-card">
-                <CardHeader className="flex flex-row items-start justify-between">
-                  <div className="flex-1">
-                    <CardTitle className="flex items-center gap-2">
-                      {project.title}
-                      {project.is_visible ? (
-                        <Eye className="w-4 h-4 text-green-500" />
-                      ) : (
-                        <EyeOff className="w-4 h-4 text-muted-foreground" />
-                      )}
-                    </CardTitle>
-                    <div className="flex gap-2 mt-2">
-                      {project.industry && (
-                        <span className="text-xs px-2 py-1 rounded-full bg-primary/20 text-primary">
-                          {project.industry}
-                        </span>
-                      )}
-                      {project.status && (
-                        <span className="text-xs px-2 py-1 rounded-full bg-secondary/20 text-secondary">
-                          {project.status}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => toggleVisibility.mutate({ id: project.id, is_visible: !project.is_visible })}
-                    >
-                      {project.is_visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(project)}>
-                      <Pencil className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => deleteMutation.mutate(project.id)}
-                      className="text-destructive hover:text-destructive"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                    {project.description}
-                  </p>
-                  {project.technologies && project.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {project.technologies.slice(0, 4).map((tech, i) => (
-                        <span key={i} className="text-xs px-2 py-1 rounded bg-muted">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div className="flex gap-2">
-                    {project.github_url && (
-                      <a href={project.github_url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
-                        <Github className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.live_url && (
-                      <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        ) : items.length > 0 ? (
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={items.map((p) => p.id)} strategy={rectSortingStrategy}>
+              <div className="grid md:grid-cols-2 gap-6">
+                {items.map((project) => (
+                  <SortableProjectCard
+                    key={project.id}
+                    project={project}
+                    onEdit={handleEdit}
+                    onDelete={(id) => deleteMutation.mutate(id)}
+                    onToggleVisibility={(p) =>
+                      toggleVisibility.mutate({ id: p.id, is_visible: !p.is_visible })
+                    }
+                  />
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
         ) : (
           <Card className="glass-card">
             <CardContent className="py-12 text-center">
