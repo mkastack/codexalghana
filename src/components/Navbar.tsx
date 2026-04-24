@@ -8,6 +8,7 @@ const navLinks = [
   { name: "Services", href: "#services" },
   { name: "Process", href: "#process" },
   { name: "Tech Stack", href: "#tech" },
+  { name: "Portfolio", href: "/projects" },
   { name: "Pricing", href: "#pricing" },
   { name: "Testimonials", href: "#testimonials" },
   { name: "Contact", href: "#contact" },
