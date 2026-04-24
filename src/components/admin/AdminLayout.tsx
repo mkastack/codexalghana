@@ -12,7 +12,9 @@ import {
   LogOut,
   Menu,
   X,
-  Home
+  Home,
+  Wrench,
+  FileText
 } from "lucide-react";
 import codexalLogo from "@/assets/codexal-logo.png";
 
@@ -24,6 +26,8 @@ interface AdminLayoutProps {
 const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Projects", href: "/admin/projects", icon: FolderKanban },
+  { name: "Services", href: "/admin/services", icon: Wrench },
+  { name: "Site Content", href: "/admin/site-content", icon: FileText },
   { name: "Messages", href: "/admin/messages", icon: MessageSquare },
   { name: "Transactions", href: "/admin/transactions", icon: CreditCard },
   { name: "Settings", href: "/admin/settings", icon: SettingsIcon },
