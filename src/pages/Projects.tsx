@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { ExternalLink, Github, Code2 } from "lucide-react";
+import { ExternalLink, Github, Code2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Projects = () => {
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("all");
+  const [selectedTech, setSelectedTech] = useState<string>("all");
+
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
@@ -20,6 +24,29 @@ const Projects = () => {
       return data;
     },
   });
+
+  const industries = useMemo(() => {
+    const set = new Set<string>();
+    projects?.forEach((p) => p.industry && set.add(p.industry));
+    return Array.from(set).sort();
+  }, [projects]);
+
+  const techStack = useMemo(() => {
+    const set = new Set<string>();
+    projects?.forEach((p) => p.technologies?.forEach((t: string) => set.add(t)));
+    return Array.from(set).sort();
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    return projects?.filter((p) => {
+      const industryMatch = selectedIndustry === "all" || p.industry === selectedIndustry;
+      const techMatch =
+        selectedTech === "all" || (p.technologies && p.technologies.includes(selectedTech));
+      return industryMatch && techMatch;
+    });
+  }, [projects, selectedIndustry, selectedTech]);
+
+  const hasActiveFilters = selectedIndustry !== "all" || selectedTech !== "all";
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -53,6 +80,98 @@ const Projects = () => {
       {/* Projects Grid */}
       <section className="py-20 px-6">
         <div className="container mx-auto">
+          {/* Filters */}
+          {(industries.length > 0 || techStack.length > 0) && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-12 space-y-6"
+            >
+              {industries.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
+                    Filter by Category
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setSelectedIndustry("all")}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                        selectedIndustry === "all"
+                          ? "bg-primary text-primary-foreground"
+                          : "glass-card hover:bg-primary/10"
+                      }`}
+                    >
+                      All
+                    </button>
+                    {industries.map((industry) => (
+                      <button
+                        key={industry}
+                        onClick={() => setSelectedIndustry(industry)}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                          selectedIndustry === industry
+                            ? "bg-primary text-primary-foreground"
+                            : "glass-card hover:bg-primary/10"
+                        }`}
+                      >
+                        {industry}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {techStack.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
+                    Filter by Tech Stack
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => setSelectedTech("all")}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                        selectedTech === "all"
+                          ? "bg-secondary text-secondary-foreground"
+                          : "glass-card hover:bg-secondary/10"
+                      }`}
+                    >
+                      All
+                    </button>
+                    {techStack.map((tech) => (
+                      <button
+                        key={tech}
+                        onClick={() => setSelectedTech(tech)}
+                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                          selectedTech === tech
+                            ? "bg-secondary text-secondary-foreground"
+                            : "glass-card hover:bg-secondary/10"
+                        }`}
+                      >
+                        {tech}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {hasActiveFilters && (
+                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <span>
+                    Showing {filteredProjects?.length || 0} of {projects?.length || 0} projects
+                  </span>
+                  <button
+                    onClick={() => {
+                      setSelectedIndustry("all");
+                      setSelectedTech("all");
+                    }}
+                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    <X className="w-3 h-3" /> Clear filters
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          )}
+
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[...Array(6)].map((_, i) => (
@@ -65,9 +184,9 @@ const Projects = () => {
                 </div>
               ))}
             </div>
-          ) : projects && projects.length > 0 ? (
+          ) : filteredProjects && filteredProjects.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map((project, index) => (
+              {filteredProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
                   initial={{ opacity: 0, y: 30 }}
@@ -150,11 +269,25 @@ const Projects = () => {
               className="text-center py-20"
             >
               <Code2 className="w-20 h-20 text-muted-foreground/30 mx-auto mb-6" />
-              <h3 className="text-2xl font-bold mb-4">Projects Coming Soon</h3>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                We're currently working on exciting new projects. 
-                Check back soon to see our latest work!
+              <h3 className="text-2xl font-bold mb-4">
+                {hasActiveFilters ? "No matching projects" : "Projects Coming Soon"}
+              </h3>
+              <p className="text-muted-foreground max-w-md mx-auto mb-6">
+                {hasActiveFilters
+                  ? "Try adjusting your filters to see more projects."
+                  : "We're currently working on exciting new projects. Check back soon to see our latest work!"}
               </p>
+              {hasActiveFilters && (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedIndustry("all");
+                    setSelectedTech("all");
+                  }}
+                >
+                  Clear filters
+                </Button>
+              )}
             </motion.div>
           )}
         </div>
