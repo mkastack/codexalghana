@@ -150,6 +150,12 @@ export const Footer = () => {
             <a href="#" className="hover:text-foreground transition-colors">
               Cookie Policy
             </a>
+            <a
+              href="/admin/login"
+              className="hover:text-primary transition-colors opacity-60 hover:opacity-100"
+            >
+              Admin
+            </a>
           </div>
         </div>
       </div>
