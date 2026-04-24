@@ -269,11 +269,25 @@ const Projects = () => {
               className="text-center py-20"
             >
               <Code2 className="w-20 h-20 text-muted-foreground/30 mx-auto mb-6" />
-              <h3 className="text-2xl font-bold mb-4">Projects Coming Soon</h3>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                We're currently working on exciting new projects. 
-                Check back soon to see our latest work!
+              <h3 className="text-2xl font-bold mb-4">
+                {hasActiveFilters ? "No matching projects" : "Projects Coming Soon"}
+              </h3>
+              <p className="text-muted-foreground max-w-md mx-auto mb-6">
+                {hasActiveFilters
+                  ? "Try adjusting your filters to see more projects."
+                  : "We're currently working on exciting new projects. Check back soon to see our latest work!"}
               </p>
+              {hasActiveFilters && (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedIndustry("all");
+                    setSelectedTech("all");
+                  }}
+                >
+                  Clear filters
+                </Button>
+              )}
             </motion.div>
           )}
         </div>
