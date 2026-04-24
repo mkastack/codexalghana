@@ -14,15 +14,15 @@ export const HeroSection = () => {
   const typingWords =
     hero.typingWords && hero.typingWords.length > 0
       ? hero.typingWords
-      : ["Software", "Solutions", "Platforms", "Experiences"];
-  const headlinePrefix = hero.headlinePrefix ?? "We Build ";
-  const headlineSuffix = hero.headlineSuffix ?? "That Drives Growth";
-  const badgeText = hero.badge ?? "We Are The Dux of Positive Technology";
+      : ["Scalable SaaS", "Cloud Systems", "AI Platforms", "Mobile Apps"];
+  const headlinePrefix = hero.headlinePrefix ?? "Architecting ";
+  const headlineSuffix = hero.headlineSuffix ?? "For Digital Excellence";
+  const badgeText = hero.badge ?? "Precision Engineering. Digital Excellence.";
   const subtitle =
     hero.subtitle ??
-    "From startups to enterprises, we craft cutting-edge web apps, mobile solutions, and AI systems that scale with your ambition.";
-  const primaryCta = hero.primaryCta ?? "Build With Us";
-  const secondaryCta = hero.secondaryCta ?? "View Our Work";
+    "We engineer high-performance software solutions that empower global enterprises and visionary startups to lead their industries.";
+  const primaryCta = hero.primaryCta ?? "Launch Your Vision";
+  const secondaryCta = hero.secondaryCta ?? "Explore Engineering";
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient-bg">
       <ParticleBackground />
@@ -82,8 +82,8 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.1] mb-4 sm:mb-6"
-              style={{ fontFamily: "'Syne', sans-serif" }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.1] mb-4 sm:mb-6 tracking-tighter"
+              style={{ fontFamily: "'Unbounded', sans-serif" }}
             >
               {headlinePrefix}
               <TypingEffect
@@ -99,8 +99,8 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10 font-medium"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {subtitle}
             </motion.p>
@@ -112,11 +112,23 @@ export const HeroSection = () => {
               transition={{ delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start items-center"
             >
-              <Button variant="hero" size="xl" className="group w-full sm:w-auto">
-                {primaryCta}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Button 
+                variant="glass-hero" 
+                size="xl" 
+                className="group w-full sm:w-auto px-10 relative overflow-hidden"
+                onClick={() => window.location.href = "/contact"}
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  {primaryCta}
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Button>
-              <Button variant="heroOutline" size="xl" className="w-full sm:w-auto">
+              <Button 
+                variant="heroOutline" 
+                size="xl" 
+                className="w-full sm:w-auto px-10 hover:bg-white/5"
+                onClick={() => window.location.href = "/projects"}
+              >
                 {secondaryCta}
               </Button>
             </motion.div>

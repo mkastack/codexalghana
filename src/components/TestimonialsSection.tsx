@@ -5,22 +5,22 @@ import { Button } from "@/components/ui/button";
 
 const testimonials = [
   {
-    name: "Sarah Chen",
-    role: "CEO, TechVentures",
-    content: "NexaTech transformed our vision into a stunning SaaS platform. Their attention to detail and technical expertise exceeded all expectations. We've seen a 300% increase in user engagement.",
-    image: "SC",
+    name: "Kwame Mensah",
+    role: "Founder, AgriSmart Platform",
+    content: "Codexal Ghana transformed our vision for AgriSmart into a stunning SaaS platform. Their attention to detail and technical expertise in agricultural tech exceeded all expectations. We've seen a 300% increase in farmer engagement.",
+    image: "KM",
   },
   {
-    name: "Marcus Johnson",
-    role: "Founder, FinanceFlow",
-    content: "Working with NexaTech was a game-changer. They delivered our fintech app ahead of schedule with enterprise-grade security. Their team truly understands scalable architecture.",
-    image: "MJ",
+    name: "Abena Appiah",
+    role: "CEO, EduSpark Hub",
+    content: "Working with Codexal Ghana was a game-changer for our EduSpark Hub. They delivered our education app ahead of schedule with robust security. Their team truly understands the Ghanaian digital landscape and user needs.",
+    image: "AA",
   },
   {
-    name: "Elena Rodriguez",
-    role: "CTO, HealthSync",
-    content: "The AI-powered healthcare solution NexaTech built for us has revolutionized patient care. Their expertise in machine learning and HIPAA compliance is unmatched.",
-    image: "ER",
+    name: "Kofi Boateng",
+    role: "CTO, HealthDirect App",
+    content: "The AI-powered solution Codexal Ghana built for HealthDirect has revolutionized patient care in Kumasi. Their expertise in health information systems and secure data architecture is unmatched in the industry.",
+    image: "KB",
   },
 ];
 

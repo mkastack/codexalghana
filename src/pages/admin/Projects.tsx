@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Github, GripVertical } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Github, GripVertical, Upload, Loader2, Image as ImageIcon } from "lucide-react";
 import {
   DndContext,
   closestCenter,
@@ -176,9 +176,59 @@ const AdminProjects = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [formData, setFormData] = useState(defaultProject);
+  const [isUploading, setIsUploading] = useState(false);
   const [items, setItems] = useState<Project[]>([]);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      toast({
+        title: "Invalid file type",
+        description: "Please upload an image file.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const filePath = `project-images/${fileName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('projects')
+        .upload(filePath, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('projects')
+        .getPublicUrl(filePath);
+
+      setFormData(prev => ({ ...prev, image_url: publicUrl }));
+      toast({ title: "Image uploaded successfully" });
+    } catch (error: any) {
+      console.error("Upload error:", error);
+      const isBucketError = error.message?.toLowerCase().includes("bucket not found") || 
+                           error.error?.toLowerCase().includes("bucket not found");
+      
+      toast({
+        title: "Upload failed",
+        description: isBucketError 
+          ? "Storage bucket 'projects' not found. Please create a public bucket named 'projects' in your Supabase dashboard."
+          : error.message || "An unexpected error occurred during upload.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const { data: projects, isLoading } = useQuery({
     queryKey: ["admin-projects"],
@@ -391,12 +441,54 @@ const AdminProjects = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Image URL</label>
-                  <Input
-                    value={formData.image_url}
-                    onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-                    placeholder="https://..."
-                  />
+                  <label className="block text-sm font-medium mb-2">Project Image</label>
+                  <div className="flex flex-col gap-4">
+                    {formData.image_url && (
+                      <div className="relative w-full h-40 rounded-lg overflow-hidden border border-border">
+                        <img 
+                          src={formData.image_url} 
+                          alt="Preview" 
+                          className="w-full h-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setFormData(prev => ({ ...prev, image_url: "" }))}
+                          className="absolute top-2 right-2 p-1.5 bg-destructive rounded-full text-white shadow-lg hover:bg-destructive/90 transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
+                    <div className="relative">
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        disabled={isUploading}
+                        className="hidden"
+                        id="image-upload"
+                      />
+                      <label
+                        htmlFor="image-upload"
+                        className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors ${isUploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      >
+                        {isUploading ? (
+                          <div className="flex flex-col items-center gap-2">
+                            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                            <span className="text-sm text-muted-foreground">Uploading...</span>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center gap-2">
+                            <Upload className="w-8 h-8 text-muted-foreground" />
+                            <span className="text-sm text-muted-foreground">
+                              {formData.image_url ? 'Change Image' : 'Upload Project Image'}
+                            </span>
+                            <span className="text-xs text-muted-foreground/60">PNG, JPG or WEBP (max 5MB)</span>
+                          </div>
+                        )}
+                      </label>
+                    </div>
+                  </div>
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>

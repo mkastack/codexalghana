@@ -18,6 +18,7 @@ const buttonVariants = cva(
         hero: "bg-gradient-to-r from-primary via-secondary to-accent text-foreground font-semibold hover:opacity-90 hover:shadow-xl hover:shadow-primary/30 hover:scale-105",
         heroOutline: "border-2 border-primary/50 bg-transparent text-foreground hover:border-primary hover:bg-primary/10 hover:shadow-lg hover:shadow-primary/20",
         glass: "glass-card text-foreground hover:bg-card/80 border border-border/50",
+        "glass-hero": "bg-white/5 backdrop-blur-md border border-white/10 text-foreground hover:bg-gradient-to-r hover:from-primary hover:via-secondary hover:to-accent hover:border-transparent hover:shadow-xl hover:shadow-primary/30 hover:scale-105",
       },
       size: {
         default: "h-10 px-4 py-2",

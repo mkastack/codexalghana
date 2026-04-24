@@ -111,7 +111,7 @@ const Contact = () => {
             <span className="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-primary mb-6">
               Contact Us
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: "'Syne', sans-serif" }}>
+            <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter" style={{ fontFamily: "'Unbounded', sans-serif" }}>
               Let's <span className="gradient-text">Build</span> Together
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">

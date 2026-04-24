@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import codexalLogo from "@/assets/codexal-logo.png";
 
 const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "Process", href: "#process" },
-  { name: "Tech Stack", href: "#tech" },
+  { name: "Services", href: "/#services" },
+  { name: "Process", href: "/#process" },
+  { name: "Tech Stack", href: "/#tech" },
   { name: "Portfolio", href: "/projects" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "Contact", href: "#contact" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Testimonials", href: "/#testimonials" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export const Navbar = () => {
@@ -105,11 +105,20 @@ export const Navbar = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.8 }}
           >
-            <Button variant="hero" size="lg" className="relative overflow-hidden group">
-              <span className="relative z-10">Get a Quote</span>
+            <Button 
+              variant="hero" 
+              size="lg" 
+              className="relative overflow-hidden group px-8"
+              onClick={() => window.location.href = "/contact"}
+            >
+              <span className="relative z-10 flex items-center gap-2 font-bold tracking-wide">
+                Start a Project
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
               <motion.span
-                className="absolute inset-0 bg-gradient-to-r from-accent via-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               />
+              <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
             </Button>
           </motion.div>
 
@@ -175,8 +184,17 @@ export const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <Button variant="hero" size="lg" className="w-full mt-4">
-                  Get a Quote
+                <Button 
+                  variant="hero" 
+                  size="lg" 
+                  className="w-full mt-4 flex items-center justify-center gap-2"
+                  onClick={() => {
+                    setIsOpen(false);
+                    window.location.href = "/contact";
+                  }}
+                >
+                  Start a Project
+                  <ArrowRight className="w-4 h-4" />
                 </Button>
               </motion.div>
             </div>

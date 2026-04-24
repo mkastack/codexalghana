@@ -55,12 +55,21 @@ export const CTASection = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button variant="hero" size="xl" className="group">
-              Schedule a Call
+            <Button 
+              variant="hero" 
+              size="xl" 
+              className="group"
+              onClick={() => window.location.href = "/contact"}
+            >
+              Start Your Project
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button variant="heroOutline" size="xl">
-              View Case Studies
+            <Button 
+              variant="heroOutline" 
+              size="xl"
+              onClick={() => window.location.href = "/projects"}
+            >
+              View Our Work
             </Button>
           </div>
 
